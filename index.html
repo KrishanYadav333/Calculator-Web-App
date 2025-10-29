@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>iPhone Calculator</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="phone-container">
+
+
+        <!-- Calculator Header -->
+        <div class="calculator-header">
+            <div class="menu-icon">☰</div>
+            <div class="calculator-icon">🧮</div>
+        </div>
+
+        <!-- Calculator App -->
+        <div class="calculator">
+            <!-- Display -->
+            <div class="display">
+                <div class="result" id="display">0</div>
+            </div>
+
+            <!-- Mode Selector (hidden by default) -->
+            <div class="mode-selector" id="modeSelector">
+                <div class="mode-option active" data-mode="basic">
+                    <span class="checkmark">✓</span>
+                    <span class="calculator-icon">🧮</span>
+                    <span>Basic</span>
+                </div>
+                <div class="mode-option" data-mode="scientific">
+                    <span>f(x)</span>
+                    <span>Scientific</span>
+                </div>
+                <div class="mode-option" data-mode="notes">
+                    <span>📝</span>
+                    <span>Maths Notes</span>
+                </div>
+                <div class="mode-option" data-mode="convert">
+                    <span>⇄</span>
+                    <span>Convert</span>
+                </div>
+            </div>
+
+            <!-- Button Grid -->
+            <div class="button-grid" id="buttonGrid">
+                <!-- Scientific Calculator Buttons (hidden by default) -->
+                <div class="scientific-buttons" id="scientificButtons">
+                    <!-- Row 1: Memory and parentheses -->
+                    <button class="btn function" data-action="open-paren">(</button>
+                    <button class="btn function" data-action="close-paren">)</button>
+                    <button class="btn function" data-action="mc">mc</button>
+                    <button class="btn function" data-action="m-plus">m+</button>
+                    <button class="btn function" data-action="m-minus">m-</button>
+                    <button class="btn function" data-action="mr">mr</button>
+                    
+                    <!-- Row 2: Powers and exponentials -->
+                    <button class="btn function" data-action="power-2">2<sup>nd</sup></button>
+                    <button class="btn function" data-action="x-squared">x²</button>
+                    <button class="btn function" data-action="x-cubed">x³</button>
+                    <button class="btn function" data-action="x-power-y">x<sup>y</sup></button>
+                    <button class="btn function" data-action="e-power-x">e<sup>x</sup></button>
+                    <button class="btn function" data-action="10-power-x">10<sup>x</sup></button>
+                    
+                    <!-- Row 3: Roots and logarithms -->
+                    <button class="btn function" data-action="one-over-x">1/x</button>
+                    <button class="btn function" data-action="sqrt-2">²√x</button>
+                    <button class="btn function" data-action="sqrt-3">³√x</button>
+                    <button class="btn function" data-action="sqrt-y">ʸ√x</button>
+                    <button class="btn function" data-action="ln">ln</button>
+                    <button class="btn function" data-action="log10">log₁₀</button>
+                    
+                    <!-- Row 4: Factorials and trigonometry -->
+                    <button class="btn function" data-action="factorial">x!</button>
+                    <button class="btn function" data-action="sin">sin</button>
+                    <button class="btn function" data-action="cos">cos</button>
+                    <button class="btn function" data-action="tan">tan</button>
+                    <button class="btn function" data-action="e">e</button>
+                    <button class="btn function" data-action="ee">EE</button>
+                    
+                    <!-- Row 5: Hyperbolic and constants -->
+                    <button class="btn function" data-action="rand">Rand</button>
+                    <button class="btn function" data-action="sinh">sinh</button>
+                    <button class="btn function" data-action="cosh">cosh</button>
+                    <button class="btn function" data-action="tanh">tanh</button>
+                    <button class="btn function" data-action="pi">π</button>
+                    <button class="btn function" data-action="rad">Rad</button>
+                </div>
+
+                <!-- Basic Calculator Buttons -->
+                <div class="basic-buttons" id="basicButtons">
+                    <button class="btn function" data-action="clear">AC</button>
+                    <button class="btn function" data-action="toggle-sign">+/-</button>
+                    <button class="btn function" data-action="percent">%</button>
+                    <button class="btn operator" data-action="divide">÷</button>
+                    
+                    <button class="btn number" data-number="7">7</button>
+                    <button class="btn number" data-number="8">8</button>
+                    <button class="btn number" data-number="9">9</button>
+                    <button class="btn operator" data-action="multiply">×</button>
+                    
+                    <button class="btn number" data-number="4">4</button>
+                    <button class="btn number" data-number="5">5</button>
+                    <button class="btn number" data-number="6">6</button>
+                    <button class="btn operator" data-action="subtract">−</button>
+                    
+                    <button class="btn number" data-number="1">1</button>
+                    <button class="btn number" data-number="2">2</button>
+                    <button class="btn number" data-number="3">3</button>
+                    <button class="btn operator" data-action="add">+</button>
+                    
+                    <button class="btn number zero" data-number="0">0</button>
+                    <button class="btn number" data-action="decimal">.</button>
+                    <button class="btn operator" data-action="equals">=</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

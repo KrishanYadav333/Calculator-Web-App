@@ -1,0 +1,298 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background: #000;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 20px;
+}
+
+.phone-container {
+    width: 420px;
+    height: 812px;
+    background: #000;
+    border-radius: 40px;
+    padding: 0;
+    position: relative;
+    overflow: hidden;
+    border: 3px solid #333;
+    display: flex;
+    flex-direction: column;
+}
+
+
+
+/* Calculator Header */
+.calculator-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 25px 25px 15px;
+    color: white;
+}
+
+.scientific-mode .calculator-header {
+    padding: 20px 25px 10px;
+}
+
+.menu-icon, .calculator-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.menu-icon:hover, .calculator-icon:hover {
+    background: rgba(255, 255, 255, 0.2);
+}
+
+/* Calculator */
+.calculator {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    padding: 0 20px 30px;
+}
+
+/* Display */
+.display {
+    flex: 1;
+    display: flex;
+    align-items: flex-end;
+    justify-content: flex-end;
+    padding: 20px 5px;
+    margin-bottom: 20px;
+}
+
+.result {
+    color: white;
+    font-size: 80px;
+    font-weight: 200;
+    text-align: right;
+    line-height: 1;
+    max-width: 100%;
+    overflow: hidden;
+}
+
+/* Mode Selector */
+.mode-selector {
+    position: absolute;
+    top: 120px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(40, 40, 40, 0.95);
+    border-radius: 15px;
+    padding: 15px;
+    width: 280px;
+    display: none;
+    z-index: 10;
+    backdrop-filter: blur(20px);
+}
+
+.mode-selector.show {
+    display: block;
+}
+
+.mode-option {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 12px;
+    color: white;
+    cursor: pointer;
+    border-radius: 8px;
+    transition: background 0.2s;
+}
+
+.mode-option:hover {
+    background: rgba(255, 255, 255, 0.1);
+}
+
+.mode-option.active {
+    color: #007AFF;
+}
+
+.checkmark {
+    width: 20px;
+    text-align: center;
+}
+
+/* Button Grid */
+.button-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 0 5px;
+}
+
+.basic-buttons {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+}
+
+.scientific-mode .basic-buttons {
+    gap: 10px;
+}
+
+
+
+/* Buttons */
+.btn {
+    height: 75px;
+    border: none;
+    border-radius: 50%;
+    font-size: 32px;
+    font-weight: 400;
+    cursor: pointer;
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    user-select: none;
+}
+
+.btn:active {
+    transform: scale(0.95);
+}
+
+/* Number buttons */
+.btn.number {
+    background: #333;
+    color: white;
+}
+
+.btn.number:hover {
+    background: #555;
+}
+
+/* Function buttons (AC, +/-, %) */
+.btn.function {
+    background: #A6A6A6;
+    color: black;
+    font-weight: 500;
+}
+
+.btn.function:hover {
+    background: #BFBFBF;
+}
+
+/* Operator buttons */
+.btn.operator {
+    background: #FF9500;
+    color: white;
+    font-weight: 500;
+}
+
+.btn.operator:hover {
+    background: #FFB143;
+}
+
+.btn.operator.active {
+    background: white;
+    color: #FF9500;
+}
+
+/* Zero button spans 2 columns */
+.btn.zero {
+    grid-column: span 2;
+    border-radius: 37.5px;
+    justify-content: flex-start;
+    padding-left: 30px;
+}
+
+/* Scientific mode buttons */
+.scientific-buttons {
+    display: none;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 5px;
+    margin-bottom: 8px;
+    padding: 0 5px;
+}
+
+.scientific-buttons .btn {
+    height: 32px;
+    border-radius: 16px;
+    font-size: 10px;
+    font-weight: 400;
+    background: #333;
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 0;
+    padding: 0 2px;
+}
+
+.scientific-buttons .btn:hover {
+    background: #555;
+}
+
+.scientific-buttons .btn:active {
+    transform: scale(0.95);
+}
+
+.scientific-buttons.show {
+    display: grid;
+}
+
+/* When scientific mode is active, adjust basic buttons layout */
+.scientific-mode .basic-buttons {
+    grid-template-columns: repeat(4, 1fr);
+}
+
+.scientific-mode .basic-buttons .btn {
+    height: 55px;
+    font-size: 24px;
+}
+
+.scientific-mode .basic-buttons .btn.zero {
+    border-radius: 27px;
+    padding-left: 22px;
+}
+
+/* Adjust calculator layout for scientific mode */
+.scientific-mode .calculator {
+    padding-bottom: 15px;
+}
+
+.scientific-mode .display {
+    margin-bottom: 10px;
+    padding: 15px 3px;
+}
+
+.scientific-mode .display .result {
+    font-size: 55px;
+}
+
+/* Responsive adjustments */
+@media (max-width: 450px) {
+    .phone-container {
+        width: 100%;
+        height: 100vh;
+        border-radius: 0;
+        border: none;
+    }
+    
+    .result {
+        font-size: 60px;
+    }
+    
+    .btn {
+        height: 65px;
+        font-size: 28px;
+    }
+}
